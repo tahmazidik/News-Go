@@ -1,31 +1,45 @@
-# News Application Demo
+# News Demo на Go
 
-Learn how to develop web applications with Go by building a News application.
+Небольшое учебное веб-приложение на Go, которое показывает новости с помощью сервиса [NewsAPI](https://newsapi.org/).
+Приложение запускает HTTP-сервер, рендерит HTML-шаблон и по запросу пользователя делает HTTP-запрос к NewsAPI, возвращая пагинированные результаты поиска новостей.
 
-Here's what the [completed application](https://freshman-news.herokuapp.com/)
-looks like:
+## Основные возможности
 
-![demo](https://ik.imagekit.io/freshman/news-demo_MrYio9GKlzSi.png)
+- HTTP-сервер на Go (`main.go`)
+- Серверная генерация HTML-страницы по шаблону `index.html`
+- Стилизация через `assets/style.css`
+- Отдельный пакет `news` для работы с NewsAPI (`news/news.go`)
+- Поиск новостей через форму на главной странице
+- Простая пагинация результатов
+- Папка `checkpoints/01–05` — пошаговое развитие проекта по туториалу
 
-The code in this repo is meant to be a reference point for anyone following
-along with the [tutorial](https://freshman.tech/web-development-with-go/).
+## Стек технологий
 
-## Prerequisites
+- Go
+- HTML
+- CSS
+- NewsAPI (внешний API для новостей)
 
-- You need to have [Go](https://golang.org/dl/) installed on your computer. The
-version used to test the code in this repository is **1.15.3**.
+## Структура проекта
 
-- Sign up for a [News API account](https://newsapi.org/register) and get your
-free API key.
-
-## Get started
-
-- Clone this repository to your filesystem.
-
-```bash
-$ git clone https://github.com/Freshman-tech/news-demo
+```text
+.
+├── assets/          # Статические файлы (CSS)
+│   └── style.css
+├── checkpoints/     # Шаги из туториала (01–05), каждый со своим main.go и index.html
+│   ├── 01/
+│   ├── 02/
+│   ├── 03/
+│   ├── 04/
+│   └── 05/
+├── go.mod           # Описание Go-модуля
+├── go.sum
+├── index.html       # HTML-шаблон для рендеринга страницы
+├── LICENCE          # Лицензия проекта
+├── main.go          # Точка входа: HTTP-сервер и маршруты
+├── news/            # Логика работы с NewsAPI
+│   └── news.go
+├── news-demo        # Скомпилированный бинарный файл (можно удалить и пересобрать)
+├── Procfile         # Описание процесса для деплоя (например, Heroku-подобные платформы)
+└── README.md
 ```
-
-- Rename the `.env.example` file to `.env` and enter your News API Key.
-- `cd` into it and run the following command: `go build && ./news-demo` to start the server on port 3000.
-- Visit http://localhost:3000 in your browser.
